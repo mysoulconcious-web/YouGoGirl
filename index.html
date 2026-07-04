@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gothic Kawaii Study Planner</title>
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/react.min.js"></script>
+    <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/react-dom.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.22.5/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #241046 0%, #3c1a6b 28%, #6a2f8f 55%, #8a3f9e 78%, #b25aa8 100%);
+            color: #2b1a4a;
+            min-height: 100vh;
+        }
+        #root {
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const WEEKS_DATA = [
+            {
+                weekNum: 1,
+                dateRange: "Jul 6 – Jul 12, 2026",
+                focus: "Python, DSA, AI Fundamentals, SQL Basics, Git & Project Kickoff",
+                days: [
+                    { name: "MON", date: "Jul 6", icon: "🦇", items: [
+                        ["6:00–7:30", "Morning Routine", "Wake, Workout, Breakfast"],
+                        ["7:30–8:20", "DSA", "Algorithms, Big-O, Complexity"],
+                        ["8:20–10:00", "Python", "Variables, Data Types, I/O"],
+                        ["10:15–11:00", "Python Practice", "Temp Converter, Age Calc"],
+                        ["11:00–11:30", "AI Basics", "AI vs ML vs DL vs NLP"],
+                        ["11:30–2:00", "Lunch + Travel", "College Preparation"],
+                        ["2:00–7:00", "College", ""],
+                        ["7:00–8:00", "Travel + Dinner", ""],
+                        ["8:00–8:30", "Git Setup", "Install, GitHub, First Commit"],
+                        ["8:30–9:45", "Project Work", "Track A: CLI • Track B: Dataset"],
+                        ["9:45–10:15", "Revision", "Recap Today's Topics"],
+                        ["10:15–11:00", "Night Routine", "Journal • Gratitude • Plan Tomorrow"]
+                    ]},
+                    { name: "TUE", date: "Jul 7", icon: "⭐", items: [
+                        ["6:00–7:30", "Morning Routine", "Wake, Workout, Breakfast"],
+                        ["7:30–8:20", "DSA", "Arrays: Traversal + 3 Problems"],
+                        ["8:20–9:40", "Python", "Operators & Expressions"],
+                        ["10:00–11:00", "Python", "Lists: Indexing, Slicing"],
+                        ["11:00–11:30", "AI/ML", "Why Python for AI? NumPy Intro"],
+                        ["11:30–2:00", "Lunch + Travel", "College Preparation"],
+                        ["2:00–6:00", "College", ""],
+                        ["6:00–7:00", "Travel + Dinner", ""],
+                        ["7:00–7:30", "GitHub Push", ""],
+                        ["7:30–9:00", "Project Work", "Track A: List Storage • Track B: Load Data"],
+                        ["9:00–9:30", "Revision", "Recap Today's Topics"],
+                        ["9:30–11:00", "Night Routine", "Journal • Gratitude • Plan Tomorrow"]
+                    ]},
+                    { name: "WED", date: "Jul 8", icon: "🌙", items: [
+                        ["6:00–7:30", "Morning Routine", "Wake, Workout, Breakfast"],
+                        ["7:30–8:20", "DSA", "Linear Search + 4 Problems"],
+                        ["8:20–9:40", "Python", "Strings: Methods, Slicing"],
+                        ["10:00–11:30", "Full Stack", "HTML Basics + Track A Homepage"],
+                        ["11:30–2:00", "Lunch + Travel", "College Preparation"],
+                        ["2:00–6:00", "College", ""],
+                        ["6:00–7:00", "Travel + Dinner", ""],
+                        ["7:00–8:00", "Track B", "Explore Dataset: Nulls, Columns"],
+                        ["8:00–8:45", "Java Lab", "College Record / Program"],
+                        ["8:45–9:15", "Revision", "Recap Today's Topics"],
+                        ["9:15–11:00", "Night Routine", "Journal • Gratitude • Plan Tomorrow"]
+                    ]},
+                    { name: "THU", date: "Jul 9", icon: "💀", items: [
+                        ["6:00–7:30", "Morning Routine", "Wake, Workout, Breakfast"],
+                        ["7:30–8:20", "DSA", "Bubble & Selection Sort"],
+                        ["8:20–9:30", "Python", "If / Else, Nested Conditions"],
+                        ["9:45–11:30", "SQL", "SELECT, WHERE, ORDER BY + 10 Qs"],
+                        ["11:30–2:00", "Lunch + Travel", "College Preparation"],
+                        ["2:00–6:00", "College", ""],
+                        ["6:00–7:00", "Travel + Dinner", ""],
+                        ["7:00–9:00", "Project Work", "Track A: DB Schema • Track B: Pandas"],
+                        ["9:00–9:30", "Revision", "Recap Today's Topics"],
+                        ["9:30–11:00", "Night Routine", "Journal • Gratitude • Plan Tomorrow"]
+                    ]},
+                    { name: "FRI", date: "Jul 10", icon: "💜", items: [
+                        ["6:00–7:15", "Morning Routine", "Wake, Workout, Breakfast"],
+                        ["7:15–8:45", "DSA + Python", "Binary Search + Loops"],
+                        ["8:45–10:00", "Travel", "To College"],
+                        ["10:00–6:00", "College", ""],
+                        ["6:00–7:00", "Travel + Dinner", ""],
+                        ["7:00–8:00", "Full Stack", "CSS: Selectors, Box Model, Flexbox"],
+                        ["8:00–9:30", "Project Work", "Track A: Style Page • Track B: NumPy"],
+                        ["9:30–11:00", "Night Routine", "Revise • Journal • Gratitude • Plan Tomorrow"]
+                    ]},
+                    { name: "SAT", date: "Jul 11", icon: "🎀", items: [
+                        ["7:00–7:45", "Morning Routine", ""],
+                        ["8:00–9:30", "DSA", "Weekly Practice: Arrays, Search, Sort"],
+                        ["9:45–12:00", "Python", "Functions, Params, Return, Modules"],
+                        ["12:00–1:00", "Lunch", ""],
+                        ["1:00–4:15", "Project Work", "Track A: Refactor • Track B: Data Cleaning"],
+                        ["4:15–5:00", "Aptitude", "Percentages + Number Series"],
+                        ["5:00–6:00", "Java Lab", "College Record Work"],
+                        ["6:30–7:30", "Weekly Revision", "GitHub Commit"],
+                        ["7:30–10:00", "Free Time", "Dinner & Relax"],
+                        ["10:00–11:00", "Night Routine", "Journal • Gratitude • Plan Next Week"]
+                    ]},
+                    { name: "SUN", date: "Jul 12", icon: "✨", items: [
+                        ["7:30–8:30", "Morning Routine", ""],
+                        ["8:30–10:00", "DSA Mock", "6 Easy + 2 Medium"],
+                        ["10:15–12:15", "Revision", "Python (Var→Func) + AI/ML Recap"],
+                        ["12:15–1:15", "Lunch", ""],
+                        ["1:15–4:30", "Project Work", "Track A: Finalize & Push • Track B: Report"],
+                        ["4:30–5:00", "Communication", "Explain AI vs ML & Projects"],
+                        ["5:00–5:45", "Aptitude", "Logical Reasoning"],
+                        ["5:45–7:30", "Weekly Planning", "Plan Week 2 & Organize Notes"],
+                        ["7:30–8:30", "Light Revision", "Relax"],
+                        ["8:30–10:30", "Night Routine", "Free Time • Journal • Gratitude"]
+                    ]}
+                ]
+            }
+        ];
+
+        function StudyPlanner() {
+            const [checkedItems, setCheckedItems] = useState({});
+            const [expandedDay, setExpandedDay] = useState(null);
+            const [loading, setLoading] = useState(true);
+
+            useEffect(() => {
+                const saved = localStorage.getItem('study_checklist');
+                if (saved) {
+                    try {
+                        setCheckedItems(JSON.parse(saved));
+                    } catch (e) {
+                        console.log('Failed to load saved data');
+                    }
+                }
+                setLoading(false);
+            }, []);
+
+            useEffect(() => {
+                if (!loading) {
+                    localStorage.setItem('study_checklist', JSON.stringify(checkedItems));
+                }
+            }, [checkedItems, loading]);
+
+            const toggleCheck = (itemId) => {
+                setCheckedItems(prev => ({
+                    ...prev,
+                    [itemId]: !prev[itemId]
+                }));
+            };
+
+            const generateItemId = (weekNum, dayIndex, itemIndex) => {
+                return `w${weekNum}_d${dayIndex}_i${itemIndex}`;
+            };
+
+            const week = WEEKS_DATA[0];
+            const totalItems = week.days.reduce((sum, day) => sum + day.items.length, 0);
+            const checkedCount = Object.values(checkedItems).filter(Boolean).length;
+            const progress = Math.round((checkedCount / totalItems) * 100);
+
+            if (loading) {
+                return (
+                    <div style={{
+                        display: 'flex',
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        height: '100vh',
+                        background: 'linear-gradient(135deg, #4a1d7a, #7c2f9e)',
+                        fontFamily: 'Poppins, sans-serif',
+                        color: '#fff'
+                    }}>
+                        <div style={{ textAlign: 'center' }}>
+                            <div style={{ fontSize: '48px', marginBottom: '16px' }}>🦇</div>
+                            <div>Loading your study plan...</div>
+                        </div>
+                    </div>
+                );
+            }
+
+            return (
+                <div style={{
+                    minHeight: '100vh',
+                    background: 'linear-gradient(135deg, #241046 0%, #3c1a6b 28%, #6a2f8f 55%, #8a3f9e 78%, #b25aa8 100%)',
+                    padding: '20px',
+                    fontFamily: 'Poppins, sans-serif',
+                    color: '#2b1a4a'
+                }}>
+                    <div style={{
+                        maxWidth: '1200px',
+                        margin: '0 auto'
+                    }}>
+                        {/* Header */}
+                        <div style={{
+                            background: 'linear-gradient(180deg, #fbf7ff 0%, #f3e9ff 100%)',
+                            borderRadius: '16px',
+                            padding: '24px',
+                            marginBottom: '24px',
+                            textAlign: 'center',
+                            boxShadow: '0 8px 16px rgba(40, 10, 70, 0.25)',
+                            border: '2px solid rgba(255,255,255,0.5)'
+                        }}>
+                            <div style={{ fontSize: '12px', fontWeight: '600', color: '#9147b8', letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '8px' }}>
+                                Gothic Kawaii Study Planner
+                            </div>
+                            <h1 style={{ fontSize: '36px', fontWeight: '700', color: '#3a1268', margin: '8px 0' }}>
+                                🦇 {week.dateRange} 🦇
+                            </h1>
+                            <p style={{ color: '#6a3a92', fontSize: '16px', margin: '8px 0' }}>
+                                💜 {week.focus} 💜
+                            </p>
+                            
+                            {/* Progress Bar */}
+                            <div style={{ marginTop: '16px' }}>
+                                <div style={{
+                                    background: '#e3cdf2',
+                                    borderRadius: '20px',
+                                    height: '24px',
+                                    overflow: 'hidden',
+                                    marginBottom: '8px'
+                                }}>
+                                    <div style={{
+                                        background: 'linear-gradient(90deg, #9147b8, #c33f8a)',
+                                        height: '100%',
+                                        width: `${progress}%`,
+                                        transition: 'width 0.3s ease'
+                                    }} />
+                                </div>
+                                <div style={{ fontSize: '14px', fontWeight: '600', color: '#6a3a92' }}>
+                                    {checkedCount} / {totalItems} tasks completed ({progress}%)
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Days Grid */}
+                        <div style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                            gap: '16px',
+                            marginBottom: '24px'
+                        }}>
+                            {week.days.map((day, dayIndex) => {
+                                const dayItems = day.items.filter((_, i) => {
+                                    const itemId = generateItemId(1, dayIndex, i);
+                                    return checkedItems[itemId];
+                                }).length;
+                                const totalDayItems = day.items.length;
+                                const dayProgress = Math.round((dayItems / totalDayItems) * 100);
+
+                                return (
+                                    <div
+                                        key={dayIndex}
+                                        onClick={() => setExpandedDay(expandedDay === dayIndex ? null : dayIndex)}
+                                        style={{
+                                            background: '#fffaff',
+                                            borderRadius: '16px',
+                                            border: '2px solid rgba(255,255,255,0.4)',
+                                            boxShadow: '0 6px 12px rgba(35, 10, 60, 0.2)',
+                                            cursor: 'pointer',
+                                            overflow: 'hidden',
+                                            transition: 'all 0.2s ease',
+                                            transform: expandedDay === dayIndex ? 'scale(1.02)' : 'scale(1)',
+                                            opacity: expandedDay !== null && expandedDay !== dayIndex ? 0.6 : 1
+                                        }}
+                                    >
+                                        {/* Day Header */}
+                                        <div style={{
+                                            background: 'linear-gradient(135deg, #4a1d7a, #7c2f9e)',
+                                            color: '#fff',
+                                            padding: '12px',
+                                            textAlign: 'center'
+                                        }}>
+                                            <div style={{ fontSize: '20px', marginBottom: '4px' }}>{day.icon}</div>
+                                            <div style={{ fontSize: '16px', fontWeight: '700', letterSpacing: '0.5px' }}>{day.name}</div>
+                                            <div style={{ fontSize: '12px', opacity: 0.9 }}>{day.date}</div>
+                                            <div style={{
+                                                marginTop: '6px',
+                                                display: 'inline-block',
+                                                background: 'rgba(255, 255, 255, 0.2)',
+                                                borderRadius: '16px',
+                                                padding: '2px 8px',
+                                                fontSize: '10px',
+                                                fontWeight: '600'
+                                            }}>
+                                                {dayProgress}% done
+                                            </div>
+                                        </div>
+
+                                        {/* Collapsed View */}
+                                        {expandedDay !== dayIndex && (
+                                            <div style={{ padding: '12px', textAlign: 'center', fontSize: '12px', color: '#9a3fae' }}>
+                                                {dayItems}/{totalDayItems} tasks
+                                            </div>
+                                        )}
+
+                                        {/* Expanded View */}
+                                        {expandedDay === dayIndex && (
+                                            <div style={{ padding: '12px', maxHeight: '400px', overflowY: 'auto' }}>
+                                                {day.items.map((item, itemIndex) => {
+                                                    const itemId = generateItemId(1, dayIndex, itemIndex);
+                                                    const isChecked = checkedItems[itemId];
+                                                    return (
+                                                        <div key={itemIndex} style={{ marginBottom: '10px', paddingBottom: '10px', borderBottom: '1px dashed #e3cdf2' }}>
+                                                            <div style={{ fontSize: '11px', fontWeight: '700', color: '#9a3fae', marginBottom: '4px' }}>
+                                                                {item[0]}
+                                                            </div>
+                                                            <label style={{
+                                                                display: 'flex',
+                                                                alignItems: 'flex-start',
+                                                                gap: '6px',
+                                                                cursor: 'pointer'
+                                                            }}>
+                                                                <input
+                                                                    type="checkbox"
+                                                                    checked={isChecked || false}
+                                                                    onChange={() => toggleCheck(itemId)}
+                                                                    onClick={(e) => e.stopPropagation()}
+                                                                    style={{
+                                                                        width: '14px',
+                                                                        height: '14px',
+                                                                        marginTop: '2px',
+                                                                        cursor: 'pointer',
+                                                                        accentColor: '#9147b8'
+                                                                    }}
+                                                                />
+                                                                <span style={{
+                                                                    flex: 1,
+                                                                    fontSize: '13px',
+                                                                    fontWeight: isChecked ? '500' : '600',
+                                                                    color: isChecked ? '#b8b8b8' : '#37204f',
+                                                                    textDecoration: isChecked ? 'line-through' : 'none',
+                                                                    transition: 'all 0.2s'
+                                                                }}>
+                                                                    {item[1]}
+                                                                </span>
+                                                            </label>
+                                                            {item[2] && (
+                                                                <div style={{
+                                                                    fontSize: '11px',
+                                                                    color: '#9a7fb5',
+                                                                    marginLeft: '20px',
+                                                                    marginTop: '2px'
+                                                                }}>
+                                                                    {item[2]}
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
+                                        )}
+                                    </div>
+                                );
+                            })}
+                        </div>
+
+                        {/* Footer */}
+                        <div style={{
+                            background: 'linear-gradient(180deg, #fbf7ff, #f3e9ff)',
+                            borderRadius: '16px',
+                            padding: '16px',
+                            textAlign: 'center',
+                            border: '2px solid rgba(255,255,255,0.5)',
+                            boxShadow: '0 6px 12px rgba(40, 10, 70, 0.2)'
+                        }}>
+                            <div style={{ fontSize: '14px', color: '#6a3a92', fontStyle: 'italic' }}>
+                                ✦ Small steps, consistent nights, big future ✦
+                            </div>
+                            <div style={{ fontSize: '11px', color: '#a15fc2', marginTop: '6px' }}>
+                                Your progress is automatically saved locally in your browser.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<StudyPlanner />, document.getElementById('root'));
+    </script>
+</body>
+</html>
